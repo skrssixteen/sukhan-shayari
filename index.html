@@ -283,16 +283,33 @@
       </div>
     </div>
 
-    <!-- Results Count + Reset -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-      <div id="resultSummary">लोड हो रहा है...</div>
-      <button id="resetFiltersBtn" type="button" class="hidden text-amber-800 dark:text-gold-300 hover:underline font-medium">
-        सभी फ़िल्टर हटाएँ (Reset)
-      </button>
+    <!-- Results Count + Curated Toggle + Archive Status -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="resultSummary" class="font-medium">लोड हो रहा है...</div>
+        <span id="archiveLoadStatus" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="curatedOnlyBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold border border-amber-900/20 dark:border-gold-500/35 bg-white/80 dark:bg-velvet text-amber-900 dark:text-gold-300 hover:bg-amber-900/10 dark:hover:bg-gold-500/20 transition">
+          ✦ संपूर्ण भावार्थ सहित (Full Meaning)
+        </button>
+        <button id="resetFiltersBtn" type="button" class="hidden text-amber-800 dark:text-gold-300 hover:underline font-medium">
+          सभी फ़िल्टर हटाएँ (Reset)
+        </button>
+      </div>
     </div>
 
     <!-- Shayari Cards Grid -->
     <div id="shayariGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+    <!-- Pagination Bar -->
+    <div id="paginationBar" class="hidden mt-8 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+      <button id="firstPageBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-midnight border border-amber-900/15 dark:border-slate-700 hover:border-gold-500/50 disabled:opacity-40 transition">« पहला</button>
+      <button id="prevPageBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white dark:bg-midnight border border-amber-900/15 dark:border-slate-700 hover:border-gold-500/50 disabled:opacity-40 transition">← पिछला</button>
+      <span id="pageIndicator" class="px-4 py-2 rounded-xl bg-amber-900/10 dark:bg-gold-500/15 text-amber-950 dark:text-gold-300 font-semibold"></span>
+      <button id="nextPageBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white dark:bg-midnight border border-amber-900/15 dark:border-slate-700 hover:border-gold-500/50 disabled:opacity-40 transition">अगला →</button>
+      <button id="lastPageBtn" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-midnight border border-amber-900/15 dark:border-slate-700 hover:border-gold-500/50 disabled:opacity-40 transition">अंतिम »</button>
+    </div>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-white/70 dark:bg-midnight/60 border border-dashed border-amber-900/25 dark:border-slate-700">
@@ -497,6 +514,26 @@
       'बाबा बुल्ले शाह': { en: 'Bulleh Shah', era: '1680–1757', region: 'rumi_sufi', bio: 'पंजाब के महान सूफ़ी संत-कवि, जिन्होंने बाहरी आडंबर छोड़कर अपने भीतर के सत्य को पहचानने का आह्वान किया।' },
       'ख़लील जिब्रान': { en: 'Kahlil Gibran', era: '1883–1931', region: 'world', bio: 'लेबनानी-अमेरिकी दार्शनिक कवि और ‘द प्रॉफ़ेट’ के लेखक, जिनकी काव्यात्मक सूक्तियाँ जीवन और प्रेम का मर्म समझाती हैं।' },
       'रबींद्रनाथ टैगोर': { en: 'Rabindranath Tagore', era: '1861–1941', region: 'world', bio: 'नोबेल पुरस्कार विजेता गुरुदेव, जिनकी कविताएँ और गीत आत्मबल, प्रकृति-प्रेम और विश्वबंधुत्व का संदेश देते हैं।' },
+      'फ़िराक़ गोरखपुरी': { en: 'Firaq Gorakhpuri', era: '1896–1982', region: 'indian', bio: 'ज्ञानपीठ पुरस्कार विजेता महान उर्दू शायर, जिनकी ग़ज़लों में भारतीय सौंदर्यबोध और कोमल विरह की अनूठी छटा है।' },
+      'दाग़ देहलवी': { en: 'Dagh Dehlvi', era: '1831–1905', region: 'indian', bio: 'दिल्ली स्कूल के सुप्रसिद्ध शायर, जिनकी भाषा की रवानी, मुहावरेदानी और चुटीले अंदाज़ की कोई मिसाल नहीं।' },
+      'जिगर मुरादाबादी': { en: 'Jigar Moradabadi', era: '1890–1960', region: 'indian', bio: 'साहित्य अकादमी सम्मानित क्लासिकल शायर, जिनकी शायरी में प्रेम की मस्ती, गरिमा और सूफ़ियाना रंग मिलता है।' },
+      'बहादुर शाह ज़फ़र': { en: 'Bahadur Shah Zafar', era: '1775–1862', region: 'indian', bio: 'अंतिम मुग़ल सम्राट और मर्मस्पर्शी शायर, जिनकी ग़ज़लों में समय की नश्वरता और वतन की तड़प झलकती है।' },
+      'अकबर इलाहाबादी': { en: 'Akbar Allahabadi', era: '1846–1921', region: 'indian', bio: 'उर्दू के सर्वश्रेष्ठ व्यंग्य-शायर, जिन्होंने आधुनिकता, शिक्षा और समाज पर धारदार व रोचक कटाक्ष किए।' },
+      'अली हैदर नज़्म तबातबाई': { en: 'Nazm Tabatabai', era: '1854–1933', region: 'indian', bio: 'लखनऊ और हैदराबाद के विद्वान शायर व अनुवादक, जिनकी शायरी में शास्त्रीय परिपक्वता और चिंतन है।' },
+      'मोहसिन नक़वी': { en: 'Mohsin Naqvi', era: '1947–1996', region: 'pakistani', bio: 'पाकिस्तान के अत्यंत लोकप्रिय आधुनिक शायर, जिनकी ग़ज़लों में गहरा दर्द, इश्क़ और संवेदनशील बिंब हैं।' },
+      'हबीब जालिब': { en: 'Habib Jalib', era: '1928–1993', region: 'pakistani', bio: 'जनता के क्रांतिकारी शायर, जिन्होंने तानाशाही और अन्याय के ख़िलाफ़ निडर होकर ‘दस्तूर’ जैसी अमर नज़्में लिखीं।' },
+      'वसीम बरेलवी': { en: 'Waseem Barelvi', era: 'जन्म 1940', region: 'indian', bio: 'समकालीन मुशायरों के शीर्ष शायर, जिनकी सीधी-सच्ची पंक्तियाँ रिश्तों और ज़िंदगी के अनुभवों को छू लेती हैं।' },
+      'अल्ताफ़ हुसैन हाली': { en: 'Altaf Hussain Hali', era: '1837–1914', region: 'indian', bio: 'मिर्ज़ा ग़ालिब के शिष्य और आधुनिक उर्दू आलोचना व समाज-सुधार कविता के अग्रदूत।' },
+      'जावेद अख़्तर': { en: 'Javed Akhtar', era: 'जन्म 1945', region: 'indian', bio: 'पद्मभूषण और साहित्य अकादमी सम्मानित शायर व गीतकार, जिनकी नज़्मों में आधुनिक तर्क, प्रेम और समय की समझ है।' },
+      'वली दकनी': { en: 'Wali Deccani', era: '1667–1707', region: 'indian', bio: 'उर्दू ग़ज़ल के आदि-कवि (‘बाबा-ए-रेख़्ता’), जिन्होंने दक्कन से दिल्ली तक उर्दू शायरी की परंपरा को जन्म दिया।' },
+      'जां निसार अख़्तर': { en: 'Jan Nisar Akhtar', era: '1914–1976', region: 'indian', bio: 'प्रगतिशील लेखक आंदोलन के प्रमुख शायर, जिनकी शायरी में प्रेम की कोमलता और सामाजिक चेतना दोनों हैं।' },
+      'साहिर लुधियानवी': { en: 'Sahir Ludhianvi', era: '1921–1980', region: 'indian', bio: 'क्रांतिकारी व रूमानी शायर, जिन्होंने ‘तल्ख़ियाँ’ और अमर फ़िल्मी गीतों से जन-मन को झकझोर दिया।' },
+      'नसीर तुराबी': { en: 'Naseer Turabi', era: '1945–2021', region: 'pakistani', bio: 'प्रख्यात पाकिस्तानी शायर, जिनकी ‘वो हमसफ़र था मगर उस से हमनवाई न थी’ आधुनिक क्लासिक मानी जाती है।' },
+      'मीर अनीस': { en: 'Mir Anees', era: '1802–1874', region: 'indian', bio: 'लखनऊ के महान मर्सिया-गो शायर, जिनकी भाषा की भव्यता और करुणा उर्दू साहित्य की अमूल्य धरोहर है।' },
+      'कैफ़ी आज़मी': { en: 'Kaifi Azmi', era: '1919–2002', region: 'indian', bio: 'प्रगतिशील शायर और मानवाधिकार के स्वर, जिनकी रचनाओं में श्रम, प्रेम और मानवीय गरिमा का संदेश है।' },
+      'नाजी शाकिर': { en: 'Naji Shakir', era: 'समकालीन', region: 'pakistani', bio: 'समकालीन उर्दू ग़ज़ल के संवेदनशील हस्ताक्षर।' },
+      'फ़हमीदा रियाज़': { en: 'Fahmida Riaz', era: '1946–2018', region: 'pakistani', bio: 'नारीवादी व प्रगतिशील पाकिस्तानी कवयित्री, जिन्होंने साहस और संवेदना के साथ समाज पर लिखा।' },
+      'नून मीम राशिद': { en: 'Noon Meem Rashid', era: '1910–1975', region: 'pakistani', bio: 'आधुनिक आज़ाद नज़्म के प्रवर्तक, जिन्होंने उर्दू कविता को नए शिल्प और वैश्विक चिंतन से जोड़ा।' },
       'हरिवंश राय बच्चन': { en: 'Harivansh Rai Bachchan', era: '1907–2003', region: 'world', bio: '‘मधुशाला’ के अमर रचयिता और हालावाद के प्रवर्तक, जिनकी कविताएँ जीवन के उतार-चढ़ाव को सहजता से स्वीकारने की शक्ति देती हैं।' }
     };
 
@@ -1075,6 +1112,56 @@
     const STORAGE_CUSTOM_KEY = 'sukhan_custom_shayari_v1';
     const STORAGE_THEME_KEY = 'sukhan_theme_v1';
 
+    const URDU_HINDI_GLOSSARY = [
+      ['हिज्राँ', 'विरह / जुदाई'], ['हिज्र', 'विरह / बिछड़ना'], ['वस्ल', 'मिलन'], ['क़फ़स', 'पिंजरा / क़ैद'],
+      ['आशियाना', 'घोंसला / घर'], ['आशियाने', 'घर / ठिकाना'], ['हयात', 'जीवन'], ['ममात', 'मृत्यु'],
+      ['दहर', 'संसार / ज़माना'], ['काएनात', 'ब्रह्मांड / सृष्टि'], ['क़ाफ़िला', 'कारवाँ / यात्रियों का समूह'],
+      ['तिश्नगी', 'प्यास / तीव्र इच्छा'], ['सराब', 'मृगतृष्णा / छलावा'], ['हबाब', 'पानी का बुलबुला'],
+      ['गुलिस्ताँ', 'फुलवारी / बाग़'], ['गुलशन', 'बगीचा'], ['चमन', 'बाग़ / उपवन'], ['गुल', 'फूल'],
+      ['सबा', 'सुबह की शीतल हवा'], ['बहार', 'वसंत ऋतु'], ['ख़िज़ाँ', 'पतझड़'], ['शब', 'रात'],
+      ['सहर', 'भोर / सुबह'], ['अश्क', 'आँसू'], ['ज़ुल्मत', 'अंधकार'], ['नूर', 'प्रकाश / दिव्य ज्योति'],
+      ['रक़ीब', 'प्रेम में प्रतिद्वंद्वी'], ['रुस्वा', 'बदनाम'], ['रुसवाई', 'बदनामी'], ['तसव्वुर', 'कल्पना / ध्यान'],
+      ['ख़ुदी', 'आत्म-सम्मान / आत्मबल'], ['दैर', 'मंदिर'], ['हरम', 'पवित्र स्थान / काबा'], ['फ़ना', 'विलीन होना'],
+      ['बक़ा', 'अमरता'], ['ख़ल्वत', 'एकांत'], ['अंजुमन', 'महफ़िल / सभा'], ['बज़्म', 'महफ़िल'],
+      ['महफ़िल', 'सभा / गोष्ठी'], ['साक़ी', 'मदिरा पिलाने वाला'], ['मैख़ाना', 'मदिरालय'], ['जाम', 'प्याला'],
+      ['मुद्दआ', 'उद्देश्य / मन की बात'], ['इज़हार', 'प्रकट करना'], ['इंतज़ार', 'प्रतीक्षा'], ['इख़्तियार', 'अधिकार / वश'],
+      ['मलाल', 'पछतावा / दुख'], ['रंजिश', 'नाराज़गी / मनमुटाव'], ['तकल्लुफ़', 'औपचारिकता / संकोच'],
+      ['तपाक', 'गर्मजोशी'], ['फ़ासला', 'दूरी'], ['मक़सद', 'उद्देश्य'], ['सुराख़', 'छेद'],
+      ['औक़ात', 'हैसियत / सीमा'], ['मुकम्मल', 'पूर्ण / संपूर्ण'], ['नुमाइश', 'दिखावा'], ['आलम', 'दुनिया / अवस्था'],
+      ['ग़म-गीं', 'दुखी / उदास'], ['दुश्वार', 'कठिन'], ['आश्ना', 'परिचित / मित्र'], ['बे-क़रार', 'बेचैन'],
+      ['क़रार', 'चैन / सुकून'], ['तड़प', 'व्याकुलता'], ['जुस्तजू', 'खोज / तलाश'], ['आरज़ू', 'इच्छा / कामना'],
+      ['तमन्ना', 'अभिलाषा'], ['हसरत', 'अधूरी इच्छा'], ['अरमान', 'इच्छा / स्वप्न'], ['ख़्वाहिश', 'चाहत'],
+      ['ज़ेहन', 'मन / मस्तिष्क'], ['दिल-ए-नादाँ', 'भोला मन'], ['जानाँ', 'प्रियतम'], ['महबूब', 'प्रिय'],
+      ['यार', 'मित्र / प्रिय'], ['हुस्न', 'सौंदर्य'], ['इश्क़', 'गहरा प्रेम'], ['वफ़ा', 'निष्ठा / प्रेम-निर्वाह'],
+      ['बे-वफ़ा', 'विश्वासघाती'], ['जफ़ा', 'अत्याचार / निष्ठुरता'], ['सितम', 'अन्याय / कष्ट'], ['कशमकश', 'अंतर्द्वंद्व'],
+      ['संग', 'पत्थर'], ['आइना', 'दर्पण'], ['गर्द', 'धूल'], ['मंज़िल', 'लक्ष्य'], ['रहगुज़र', 'रास्ता'],
+      ['हमसफ़र', 'जीवनसाथी'], ['तन्हाई', 'अकेलापन'], ['ख़ामोशी', 'चुप्पी / मौन'], ['सदा', 'आवाज़ / पुकार'],
+      ['नग़्मा', 'गीत'], ['साज़', 'वाद्ययंत्र / सुर'], ['अफ़साना', 'कहानी'], ['फ़साना', 'किस्सा'],
+      ['हक़ीक़त', 'वास्तविकता'], ['सूरत', 'रूप / स्थिति'], ['सीरत', 'चरित्र / स्वभाव'], ['नज़र', 'दृष्टि'],
+      ['निगाह', 'दृष्टि / कृपा'], ['ज़ुल्फ़', 'केश / लट'], ['लब', 'होंठ'], ['रुख़सार', 'गाल'],
+      ['चाँदनी', 'चंद्रमा का प्रकाश'], ['आफ़ताब', 'सूर्य'], ['महताब', 'चंद्रमा'], ['कहकशाँ', 'आकाशगंगा'],
+      ['दरिया', 'नदी'], ['साहिल', 'किनारा'], ['मौज', 'लहर'], ['तूफ़ान', 'आँधी / विपत्ति'],
+      ['शमा', 'दीपक / मोमबत्ती'], ['परवाना', 'पतंगा / प्रेमी'], ['चिराग़', 'दीया'], ['लौ', 'ज्योति'],
+      ['क़तरा', 'बूँद'], ['समंदर', 'सागर'], ['दस्तूर', 'नियम / संविधान'], ['हाकिम', 'शासक'],
+      ['इंक़लाब', 'क्रांति'], ['बग़ावत', 'विद्रोह'], ['ज़िंदाँ', 'कारागार / जेल'], ['जंजीर', 'बेड़ी'],
+      ['तदबीर', 'उपाय / प्रयास'], ['तक़दीर', 'भाग्य'], ['रज़ा', 'इच्छा / सहमति'], ['इम्तिहाँ', 'परीक्षा'],
+      ['दीदावर', 'दूरदर्शी / पारखी'], ['बे-नूरी', 'दृष्टिहीनता'], ['फ़ुर्सत', 'खाली समय / सुकून'],
+      ['तल्ख़ी', 'कड़वाहट'], ['नज़ाकत', 'कोमलता'], ['अंदाज़', 'शैली'], ['मिज़ाज', 'स्वभाव'],
+      ['इबादत', 'उपासना'], ['सजदा', 'नमन / प्रणाम'], ['दुआ', 'प्रार्थना'], ['अज़ल', 'अनादि काल']
+    ];
+
+    function extractGlossary(text) {
+      const found = [];
+      for (let i = 0; i < URDU_HINDI_GLOSSARY.length; i++) {
+        const [word, meaning] = URDU_HINDI_GLOSSARY[i];
+        if (text.includes(word)) {
+          found.push({ word, meaning });
+          if (found.length >= 6) break;
+        }
+      }
+      return found;
+    }
+
     let state = {
       region: 'all',
       theme: 'all',
@@ -1082,8 +1169,13 @@
       search: '',
       meaningLang: 'both', // 'hi' | 'both' | 'en'
       showRoman: true,
+      curatedOnly: false,
+      page: 1,
+      pageSize: 24,
       savedIds: [],
       customShayari: [],
+      archiveShayari: [],
+      archiveLoaded: false,
       spotlightId: 'ind-1',
       activeCardItem: null,
       cardStyle: 'midnight'
@@ -1107,7 +1199,10 @@
     }
 
     function getAllShayari() {
-      return [...state.customShayari, ...BASE_SHAYARI];
+      if (state.archiveLoaded && state.archiveShayari.length > 0) {
+        return [...state.customShayari, ...state.archiveShayari];
+      }
+      return [...state.customShayari, ...BASE_SHAYARI.map(x => ({ ...x, curated: true }))];
     }
 
     // --- Toast Helper ---
@@ -1172,7 +1267,7 @@
       });
       const poetNames = Object.keys(poetCounts).sort((a, b) => a.localeCompare(b, 'hi'));
 
-      document.getElementById('statTotalShayari').textContent = all.length;
+      document.getElementById('statTotalShayari').textContent = all.length.toLocaleString('en-IN');
       document.getElementById('statTotalPoets').textContent = poetNames.length;
       document.getElementById('savedCountBadge').textContent = state.savedIds.length;
 
@@ -1269,6 +1364,7 @@
       const all = getAllShayari();
       const q = state.search.trim().toLowerCase();
       return all.filter(item => {
+        if (state.curatedOnly && !item.meaningHi) return false;
         if (state.region === 'saved' && !state.savedIds.includes(item.id)) return false;
         if (state.region !== 'all' && state.region !== 'saved' && item.region !== state.region) return false;
         if (state.theme !== 'all' && item.theme !== state.theme) return false;
@@ -1291,28 +1387,58 @@
       });
     }
 
-    // --- Render Shayari Grid ---
+    // --- Render Shayari Grid (Paginated for 10,000+ to 1,00,000+ scale) ---
     function renderGrid() {
       const items = getFilteredShayari();
       const grid = document.getElementById('shayariGrid');
       const empty = document.getElementById('emptyState');
       const summary = document.getElementById('resultSummary');
       const resetBtn = document.getElementById('resetFiltersBtn');
+      const pagBar = document.getElementById('paginationBar');
 
-      const hasFilters = state.region !== 'all' || state.theme !== 'all' || state.poet !== 'all' || state.search.trim() !== '';
+      const totalPages = Math.max(1, Math.ceil(items.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+
+      const startIdx = (state.page - 1) * state.pageSize;
+      const pageItems = items.slice(startIdx, startIdx + state.pageSize);
+
+      const hasFilters = state.region !== 'all' || state.theme !== 'all' || state.poet !== 'all' || state.search.trim() !== '' || state.curatedOnly;
       resetBtn.classList.toggle('hidden', !hasFilters);
-      summary.textContent = `${items.length} शायरी प्रदर्शित हो रही हैं`;
+
+      const curBtn = document.getElementById('curatedOnlyBtn');
+      if (curBtn) {
+        curBtn.className = state.curatedOnly
+          ? 'px-3 py-1 rounded-full text-xs font-semibold border bg-amber-800 text-white border-amber-800 dark:bg-gold-500 dark:text-obsidian dark:border-gold-500 transition'
+          : 'px-3 py-1 rounded-full text-xs font-semibold border border-amber-900/20 dark:border-gold-500/35 bg-white/80 dark:bg-velvet text-amber-900 dark:text-gold-300 hover:bg-amber-900/10 dark:hover:bg-gold-500/20 transition';
+      }
+
+      summary.textContent = items.length > 0
+        ? `कुल ${items.length.toLocaleString('en-IN')} शायरी में से ${startIdx + 1}–${startIdx + pageItems.length} प्रदर्शित`
+        : '0 शायरी मिलीं';
 
       if (items.length === 0) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
+        pagBar.classList.add('hidden');
         return;
       }
 
       empty.classList.add('hidden');
       grid.innerHTML = '';
 
-      items.forEach(item => {
+      if (totalPages > 1) {
+        pagBar.classList.remove('hidden');
+        document.getElementById('pageIndicator').textContent = `पृष्ठ ${state.page} / ${totalPages}`;
+        document.getElementById('firstPageBtn').disabled = state.page <= 1;
+        document.getElementById('prevPageBtn').disabled = state.page <= 1;
+        document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+        document.getElementById('lastPageBtn').disabled = state.page >= totalPages;
+      } else {
+        pagBar.classList.add('hidden');
+      }
+
+      pageItems.forEach(item => {
         const isSaved = state.savedIds.includes(item.id);
         const bio = POET_BIOS[item.poet];
         const card = document.createElement('article');
@@ -1340,11 +1466,12 @@
             <blockquote class="font-hindi text-lg sm:text-xl font-semibold text-amber-950 dark:text-amber-50 whitespace-pre-line mb-2.5"></blockquote>
             ${state.showRoman && item.roman ? '<p class="roman-line italic text-xs sm:text-sm text-slate-500 dark:text-slate-400 whitespace-pre-line mb-4"></p>' : ''}
 
+            ${item.meaningHi ? `
             <div class="rounded-xl bg-parchment/85 dark:bg-obsidian/70 border border-amber-900/10 dark:border-slate-800/90 p-3.5 mb-4">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-gold-400 mb-1">अर्थ / भावार्थ (Meaning)</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-gold-400 mb-1">✦ संपूर्ण भावार्थ (Full Meaning)</div>
               ${showHi ? '<p class="meaning-hi font-hindi text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>' : ''}
               ${showEn ? `<p class="meaning-en text-xs sm:text-sm text-slate-600 dark:text-slate-400 ${showHi ? 'mt-2 pt-2 border-t border-amber-900/10 dark:border-slate-800' : ''}"></p>` : ''}
-            </div>
+            </div>` : '<div class="glossary-box mb-4"></div>'}
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-amber-900/10 dark:border-slate-800/80">
@@ -1371,6 +1498,16 @@
         if (mHiEl) mHiEl.textContent = item.meaningHi;
         const mEnEl = card.querySelector('.meaning-en');
         if (mEnEl) mEnEl.textContent = item.meaningEn;
+        const glossEl = card.querySelector('.glossary-box');
+        if (glossEl) {
+          const gloss = extractGlossary(item.hindi);
+          if (gloss.length > 0) {
+            glossEl.className = 'glossary-box rounded-xl bg-parchment/70 dark:bg-obsidian/55 border border-amber-900/10 dark:border-slate-800/80 p-3 mb-4';
+            glossEl.innerHTML = '<div class="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-gold-400 mb-1.5">शब्दार्थ (Hindi Word Meanings)</div><div class="flex flex-wrap gap-1.5">' +
+              gloss.map(g => `<span class="px-2 py-0.5 rounded-md text-xs bg-white/90 dark:bg-velvet border border-amber-900/10 dark:border-slate-700 text-slate-700 dark:text-slate-200"><strong>${g.word}</strong>: ${g.meaning}</span>`).join('') +
+              '</div>';
+          }
+        }
 
         card.querySelector('.save-btn').addEventListener('click', () => toggleSave(item.id));
         card.querySelector('.poet-jump-btn').addEventListener('click', () => {
@@ -1380,7 +1517,9 @@
           document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
         });
         card.querySelector('.copy-btn').addEventListener('click', () => {
-          const formatted = `${item.hindi}\n— ${item.poet}\n\nअर्थ: ${item.meaningHi}${item.meaningEn ? '\nMeaning: ' + item.meaningEn : ''}\n\n(सुख़न — संकलित: Shubham Kumar Singh)`;
+          const glossText = !item.meaningHi ? extractGlossary(item.hindi).map(g => `${g.word}: ${g.meaning}`).join(' | ') : '';
+          const meaningPart = item.meaningHi ? `\n\nअर्थ: ${item.meaningHi}${item.meaningEn ? '\nMeaning: ' + item.meaningEn : ''}` : (glossText ? `\n\nशब्दार्थ: ${glossText}` : '');
+          const formatted = `${item.hindi}\n— ${item.poet}${meaningPart}\n\n(सुख़न — संकलित: Shubham Kumar Singh)`;
           copyText(formatted, 'शायरी और अर्थ कॉपी हो गए!');
         });
         card.querySelector('.poster-btn').addEventListener('click', () => openCardModal(item));
@@ -1527,7 +1666,9 @@
       y += 55;
       ctx.fillStyle = t.muted;
       ctx.font = '400 26px "Noto Serif Devanagari", Georgia, serif';
-      const meaningLines = wrapLines(ctx, `भावार्थ: ${item.meaningHi}`, W - 210).slice(0, 4);
+      const posterGloss = !item.meaningHi ? extractGlossary(item.hindi).map(g => `${g.word} (${g.meaning})`).join(' · ') : '';
+      const posterSubtext = item.meaningHi ? `भावार्थ: ${item.meaningHi}` : (posterGloss ? `शब्दार्थ: ${posterGloss}` : 'सुख़न — भारतीय, पाकिस्तानी, रूमी व विश्व शायरी संग्रह');
+      const meaningLines = wrapLines(ctx, posterSubtext, W - 210).slice(0, 4);
       meaningLines.forEach(line => {
         ctx.fillText(line, W / 2, y);
         y += 42;
@@ -1724,7 +1865,73 @@
         }
       });
 
+      // Curated Full-Meaning Toggle
+      document.getElementById('curatedOnlyBtn').addEventListener('click', () => {
+        state.curatedOnly = !state.curatedOnly;
+        state.page = 1;
+        renderGrid();
+      });
+
+      // Reset page to 1 when filters change
+      document.getElementById('searchInput').addEventListener('input', () => { state.page = 1; });
+      document.getElementById('poetFilter').addEventListener('change', () => { state.page = 1; });
+      document.querySelectorAll('.region-tab').forEach(b => b.addEventListener('click', () => { state.page = 1; }));
+
+      // Pagination controls
+      const goPage = (p) => {
+        state.page = p;
+        renderGrid();
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+      };
+      document.getElementById('firstPageBtn').addEventListener('click', () => goPage(1));
+      document.getElementById('prevPageBtn').addEventListener('click', () => goPage(state.page - 1));
+      document.getElementById('nextPageBtn').addEventListener('click', () => goPage(state.page + 1));
+      document.getElementById('lastPageBtn').addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(getFilteredShayari().length / state.pageSize));
+        goPage(totalPages);
+      });
+
+      // Reset also clears curatedOnly & page
+      const origReset = document.getElementById('resetFiltersBtn');
+      origReset.addEventListener('click', () => { state.curatedOnly = false; state.page = 1; renderAll(); });
+      document.getElementById('emptyResetBtn').addEventListener('click', () => { state.curatedOnly = false; state.page = 1; renderAll(); });
+
       renderAll();
+
+      // Progressive Chunked Archive Loader (loads 10,449+ to 1,00,000+ shayaris on GitHub Pages)
+      (async function loadChunkedArchive() {
+        const statusEl = document.getElementById('archiveLoadStatus');
+        try {
+          const mRes = await fetch('./data/manifest.json', { cache: 'default' });
+          if (!mRes.ok) return;
+          const manifest = await mRes.json();
+          if (!manifest || !Array.isArray(manifest.chunks) || manifest.chunks.length === 0) return;
+
+          statusEl.classList.remove('hidden');
+          statusEl.textContent = `संग्रह लोड हो रहा है (0 / ${manifest.totalCount.toLocaleString('en-IN')})...`;
+
+          const loaded = [];
+          const batchSize = 3;
+          for (let i = 0; i < manifest.chunks.length; i += batchSize) {
+            const slice = manifest.chunks.slice(i, i + batchSize);
+            const results = await Promise.all(slice.map(c => fetch('./' + c.file).then(r => r.ok ? r.json() : [])));
+            results.forEach(arr => {
+              if (Array.isArray(arr)) loaded.push(...arr);
+            });
+            state.archiveShayari = loaded;
+            state.archiveLoaded = true;
+            statusEl.textContent = `लोड हो रहा है: ${loaded.length.toLocaleString('en-IN')} / ${manifest.totalCount.toLocaleString('en-IN')} शायरी...`;
+            populateMeta();
+            renderRegionTabs();
+            if (i === 0) renderGrid();
+          }
+
+          statusEl.textContent = `✓ ${loaded.length.toLocaleString('en-IN')} शायरी लोड हुईं (1L+ स्केल रेडी)`;
+          renderAll();
+        } catch (e) {
+          // Offline / single-file Canvas preview fallback: silently keep embedded curated classics
+        }
+      })();
     });
   </script>
 </body>
