@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "totalCount": 10449,
+  "curatedCount": 56,
+  "totalPoets": 43,
+  "regionCounts": {
+    "indian": 7750,
+    "pakistani": 2682,
+    "rumi_sufi": 11,
+    "world": 6
+  },
+  "chunks": [
+    { "file": "data/chunk_001.json", "count": 1000, "sizeBytes": 333164 },
+    { "file": "data/chunk_002.json", "count": 1000, "sizeBytes": 296177 },
+    { "file": "data/chunk_003.json", "count": 1000, "sizeBytes": 306551 },
+    { "file": "data/chunk_004.json", "count": 1000, "sizeBytes": 312771 },
+    { "file": "data/chunk_005.json", "count": 1000, "sizeBytes": 286214 },
+    { "file": "data/chunk_006.json", "count": 1000, "sizeBytes": 319997 },
+    { "file": "data/chunk_007.json", "count": 1000, "sizeBytes": 311798 },
+    { "file": "data/chunk_008.json", "count": 1000, "sizeBytes": 280167 },
+    { "file": "data/chunk_009.json", "count": 1000, "sizeBytes": 296432 },
+    { "file": "data/chunk_010.json", "count": 1000, "sizeBytes": 278883 },
+    { "file": "data/chunk_011.json", "count": 449, "sizeBytes": 133697 }
+  ]
+}
